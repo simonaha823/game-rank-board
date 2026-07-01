@@ -8,6 +8,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 프로덕션 레벨의 설정으로 빠르게 Next.js 앱을 시작할 수 있으며, 모든 설치된 shadcn/ui 컴포넌트를 
 localhost:3000의 홈페이지에서 인터랙티브하게 시연합니다.
 
+## Project Context
+- PRD 문서 : @docs/PRD.md
+- 개발 로드맵 : @docs/ROADMAP.md
+
 ### 기술 스택
 
 | 분류 | 기술 |
@@ -249,3 +253,7 @@ interface AppState {
 - shadcn/ui 컴포넌트의 완전한 시연 & 사용 예제
 - 프로덕션 레벨의 구성 (TypeScript strict, ESLint, 반응형 등)
 - 모던 웹 개발의 모범 사례 (다크 모드, 접근성, 성능)
+
+## Task Master AI Instructions
+**Import Task Master's development workflow commands and guidelines, treat as if import is in the main CLAUDE.md file.**
+@./.taskmaster/CLAUDE.md
