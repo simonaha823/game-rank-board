@@ -1,0 +1,2 @@
+- [게임 랭크 기재 프로젝트](project-game-rank.md) — PRD 분석 결과, slug/렌더링/필터링 전략 주요 결정사항 (2026-06-25)
+- [프로젝트 기술 스택 패턴](project-tech-stack-pattern.md) — 이 저장소 전반의 표준 기술 스택 및 로드맵 Phase 설계 기준
