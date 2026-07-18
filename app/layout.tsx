@@ -20,15 +20,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "NextApp",
-    template: "%s | NextApp",
+    default: '게임 랭크 기재',
+    template: '%s | 게임 랭크 기재',
   },
-  description: "빠르게 시작하는 모던 Next.js 스타터킷",
+  description: 'Notion 기반 게임 별점 랭킹 사이트',
   openGraph: {
-    title: "NextApp",
-    description: "빠르게 시작하는 모던 Next.js 스타터킷",
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nextapp.com",
-    siteName: "NextApp",
+    title: '게임 랭크 기재',
+    description: 'Notion 기반 게임 별점 랭킹 사이트',
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://localhost:3000',
+    siteName: '게임 랭크 기재',
   },
 }
 
@@ -41,6 +41,7 @@ export default function RootLayout({
     <html
       lang="ko"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>

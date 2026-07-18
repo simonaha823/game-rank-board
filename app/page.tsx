@@ -1,26 +1,56 @@
-import { ShowcaseClient } from '@/components/examples/showcase-client'
+import { Suspense } from 'react'
+import { getAllGames } from '@/lib/notion'
+import { GameGrid } from '@/components/common/game-grid'
+import { CategoryTabs } from '@/components/common/category-tabs'
+import { SearchBar } from '@/components/common/search-bar'
 
-export default function Home() {
+interface SearchParams {
+  category?: string
+  q?: string
+}
+
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>
+}) {
+  const { category, q } = await searchParams
+  const allGames = await getAllGames()
+
+  // 카테고리 목록 추출 (중복 제거)
+  const categories = Array.from(
+    new Set(allGames.map((g) => g.category).filter(Boolean))
+  )
+
+  // 카테고리 + 검색어 필터링
+  let games = allGames
+  if (category) {
+    games = games.filter((g) => g.category === category)
+  }
+  if (q) {
+    const query = q.toLowerCase()
+    games = games.filter((g) => g.title.toLowerCase().includes(query))
+  }
+
   return (
-    <div className="flex flex-col">
-      <section className="px-4 py-24 sm:py-32 md:py-40">
-        <div className="mx-auto max-w-screen-xl">
-          <div className="flex flex-col items-center justify-center gap-6 text-center mb-12">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-              shadcn/ui{' '}
-              <span className="text-primary">컴포넌트 쇼케이스</span>
-            </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl">
-              설치된 모든 shadcn/ui 컴포넌트를 인터랙티브하게 시연합니다.
-              아래 예제들을 클릭하거나 상호작용해보세요.
-            </p>
-          </div>
+    <div className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mb-8 space-y-4">
+        <h1 className="text-3xl font-bold">게임 랭크 기재</h1>
+        <p className="text-muted-foreground">
+          플레이한 게임들을 별점 순으로 정렬해 보여드립니다.
+        </p>
 
-          <div className="mx-auto max-w-screen-xl">
-            <ShowcaseClient />
-          </div>
-        </div>
-      </section>
+        {/* useSearchParams 사용 컴포넌트는 Suspense로 감싸야 함 */}
+        <Suspense fallback={<div className="h-10 animate-pulse rounded bg-muted" />}>
+          <SearchBar defaultValue={q} />
+        </Suspense>
+
+        <Suspense fallback={<div className="h-10 animate-pulse rounded bg-muted" />}>
+          <CategoryTabs categories={categories} selectedCategory={category} />
+        </Suspense>
+      </div>
+
+      <GameGrid games={games} />
     </div>
   )
 }
