@@ -128,3 +128,22 @@
     @apply font-sans;
   }
 }
+
+/* 인쇄 시 헤더/푸터/네비게이션 등 비인쇄 요소 숨김 및 다크모드 라이트 테마 강제 전환 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .dark {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --border: oklch(0.922 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+  }
+}

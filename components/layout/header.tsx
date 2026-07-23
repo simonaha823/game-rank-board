@@ -17,11 +17,11 @@ const ThemeToggle = dynamic(
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-screen-xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="no-print sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-sm">
+      <div className="mx-auto grid h-14 max-w-screen-2xl grid-cols-3 items-center px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2 font-bold text-foreground transition-colors hover:text-muted-foreground"
+          className="col-start-2 flex items-center justify-center gap-2 font-bold text-foreground transition-colors hover:text-muted-foreground"
         >
           <span className="text-lg">게임 랭크 기재</span>
         </Link>
@@ -31,7 +31,7 @@ export function Header() {
           <MainNav />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           <ThemeToggle />
           {/* 모바일 네비게이션 (md 미만에서만 표시) */}
           <div className="md:hidden">

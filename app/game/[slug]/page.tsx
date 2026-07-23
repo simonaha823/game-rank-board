@@ -7,6 +7,7 @@ import { getAllGames } from '@/lib/notion'
 import { StarRating } from '@/components/common/star-rating'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { PrintButton } from '@/components/common/print-button'
 
 // ISR: 1시간마다 재검증
 export const revalidate = 3600
@@ -57,14 +58,17 @@ export default async function GameDetailPage({
 
   return (
     <article className="mx-auto max-w-screen-md px-4 py-8 sm:px-6">
-      {/* 뒤로가기 */}
-      <Link
-        href="/"
-        className="mb-6 inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ChevronLeft className="mr-1 size-4" />
-        목록으로
-      </Link>
+      {/* 뒤로가기 + 인쇄(PDF 다운로드) */}
+      <div className="mb-6 flex items-center justify-between no-print">
+        <Link
+          href="/"
+          className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ChevronLeft className="mr-1 size-4" />
+          목록으로
+        </Link>
+        <PrintButton />
+      </div>
 
       {/* 게임 제목 */}
       <h1 className="mb-4 text-3xl font-bold">{game.title}</h1>
@@ -115,7 +119,7 @@ export default async function GameDetailPage({
       )}
 
       {/* 이전/다음 네비게이션 */}
-      <div className="flex items-center justify-between border-t border-border pt-6">
+      <div className="flex items-center justify-between border-t border-border pt-6 no-print">
         {prevGame ? (
           <Button variant="ghost" asChild>
             <Link href={`/game/${prevGame.slug}`}>

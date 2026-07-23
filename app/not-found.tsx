@@ -24,7 +24,13 @@ export default function NotFound() {
             <Link href="/">홈으로 돌아가기</Link>
           </Button>
           <Button variant="outline" asChild>
-            <a href="mailto:support@nextapp.com">지원 문의</a>
+            <a
+              href="https://github.com/SIMONAHA823/game-rank-board/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              문제 신고하기
+            </a>
           </Button>
         </div>
       </div>

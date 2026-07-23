@@ -14,6 +14,8 @@ export default async function Home({
 }: {
   searchParams: Promise<SearchParams>
 }) {
+  // searchParams를 사용하므로 이 라우트는 항상 동적 렌더링된다.
+  // 캐싱은 lib/notion.ts의 getAllGames()에서 unstable_cache로 처리한다.
   const { category, q } = await searchParams
   const allGames = await getAllGames()
 
@@ -33,7 +35,7 @@ export default async function Home({
   }
 
   return (
-    <div className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8 space-y-4">
         <h1 className="text-3xl font-bold">게임 랭크 기재</h1>
         <p className="text-muted-foreground">

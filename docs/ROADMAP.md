@@ -113,19 +113,22 @@
     - **Edge Case**: 콘솔 에러 0건 확인 (`browser_console_messages`)
     - **Edge Case**: Notion API 응답 상태 코드 2xx 확인 (`browser_network_requests`)
 
-- **Task 006: 필터·검색 및 ISR 캐싱 구현** - 우선순위
-  - 카테고리 탭 선택 시 URL searchParams 기반 서버 필터링 동작 확정
-  - 게임명 검색 입력 시 실시간/서버 필터링 결과 정합성 보장
-  - `getAllGames()` ISR `revalidate` 적용으로 Notion 레이트 제한(초당 3요청) 대응
-  - 상세 페이지 `generateStaticParams` + `revalidate` 정적 경로 생성 확정
-  - 없는 slug 접근 시 `notFound()` 처리 검증
+- **Task 006: 필터·검색 및 ISR 캐싱 구현** ✅ - 완료 (카테고리 실데이터 검증은 재확인 필요, 아래 참고)
+  - See: `/tasks/006-filter-search-isr.md`
+  - ✅ 카테고리 탭 선택 시 URL searchParams 기반 서버 필터링 동작 확정 (기존 구현 확인)
+  - ✅ 게임명 검색 입력 시 URL searchParams 기반 필터링 결과 정합성 확인
+  - ✅ `getAllGames()`에 `unstable_cache` 적용으로 Notion 레이트 제한(초당 3요청) 대응 — `searchParams` 사용으로 `app/page.tsx`가 동적 렌더링되어 `revalidate` export가 무효하므로, 데이터 페칭 계층(`lib/notion.ts`)에서 캐싱 처리
+  - ✅ 상세 페이지 `generateStaticParams` + `revalidate` 정적 경로 생성 확정 (기존 구현 확인)
+  - ✅ 없는 slug 접근 시 `notFound()` 처리 검증 완료
   - **테스트 체크리스트** (Playwright MCP — 구현 직후 수행):
-    - **Happy Path**: 카테고리 탭 클릭 시 해당 장르 게임만 그리드에 표시되는지 검증
-    - **Happy Path**: 검색어 입력 시 제목 일치 게임만 필터링되는지 검증
-    - **Happy Path**: 카테고리 + 검색어 동시 적용 시 교집합 결과가 정확한지 검증
-    - **Error Case**: 잘못된 slug 접근 시 404 페이지가 표시되는지 검증
+    - **Happy Path**: 카테고리 탭 클릭 시 URL 갱신 확인 (실제 다중 카테고리 필터링은 로컬 Notion 연동 권한 문제로 재검증 필요)
+    - **Happy Path**: 검색어 입력 시 URL(`?q=...`) 갱신 및 필터링 동작 확인
+    - **Happy Path**: 카테고리 + 검색어 동시 적용 — 실데이터 부재로 재검증 필요
+    - **Error Case**: 잘못된 slug 접근 시 404 페이지 표시 확인
     - **Edge Case**: 검색 결과 0건 시 빈 상태 UI 표시 확인
     - **Edge Case**: 콘솔 에러 0건 확인 (`browser_console_messages`)
+    - **Edge Case (추가)**: ISR 캐싱 동작 확인 — 5회 라우트 요청 중 Notion API 호출 1회만 발생 (캐시 정상 동작)
+  - ⚠️ 로컬 `.env.local`의 Notion Integration이 설정된 데이터소스에 접근 권한이 없어(`object_not_found`) 실제 게임 데이터로 카테고리/교집합 필터링을 검증하지 못함 — Integration 권한 복구 후 재검증 필요
 
 - **Task 006-1: 핵심 기능 통합 테스트** - 우선순위
   - Playwright MCP로 전체 사용자 플로우(목록 → 필터 → 검색 → 상세 → 이전/다음) E2E 테스트
@@ -138,6 +141,19 @@
     - **Error Case**: 썸네일/태그/본문 누락 게임에서 레이아웃이 깨지지 않는지 검증
     - **Edge Case**: Notion API 호출 성공(2xx) 여부 확인 (`browser_network_requests`)
     - **Edge Case**: 콘솔 에러 0건 및 hydration 불일치 없음 확인 (`browser_console_messages`)
+
+- **Task 006-2: 게임 상세 페이지 PDF 다운로드 기능 구현** ✅ - 완료
+  - See: `/tasks/006-2-pdf-download.md`
+  - ✅ 브라우저 인쇄(`window.print()`) 기반 PDF 다운로드 버튼 구현 (`components/common/print-button.tsx`, 신규 라이브러리 설치 없음)
+  - ✅ 게임 상세 페이지(`app/game/[slug]/page.tsx`)에 버튼 통합 (뒤로가기 영역)
+  - ✅ 인쇄 시 Header/Footer/뒤로가기/이전·다음 네비게이션/버튼 자체 숨김 처리 (`no-print` 클래스)
+  - ✅ 다크 모드 상태에서 인쇄해도 라이트 테마(흰 배경·검은 텍스트)로 강제 전환 (`app/globals.css`의 `@media print` + `.dark` 변수 재정의)
+  - **테스트 체크리스트** (Playwright MCP — 구현 직후 수행):
+    - **Happy Path**: "PDF 다운로드" 버튼 클릭 시 `window.print()` 호출 확인
+    - **Happy Path**: `page.emulateMedia({ media: 'print' })` 적용 시 Header/Footer `display: none` 확인
+    - **Edge Case**: 다크 모드 상태에서 print 미디어 적용 시 `--background`/`--foreground` 값이 라이트 테마로 전환되는지 확인 (`getComputedStyle`)
+    - **Edge Case**: 콘솔 에러 0건 확인 (`browser_console_messages`)
+    - **Edge Case**: `npm run lint`, `npm run build` 통과 확인
 
 ### Phase 4: 고급 기능 및 최적화
 
@@ -186,12 +202,14 @@
 |-------|------|------|
 | Phase 1: 애플리케이션 골격 구축 | ✅ 완료 | 라우팅·타입·Notion 클라이언트 |
 | Phase 2: UI/UX 완성 | ✅ 완료 | 공통 컴포넌트·전체 페이지 UI |
-| Phase 3: 핵심 기능 구현 | 진행 중 | Task 005 완료, Task 006/006-1 우선순위 |
+| Phase 3: 핵심 기능 구현 | 진행 중 | Task 005/006/006-2 완료, Task 006-1 우선순위 |
 | Phase 4: 고급 기능 및 최적화 | 대기 | 접근성·성능·Vercel 배포 |
 
 ## 변경 이력
 
 | 버전 | 날짜 | 변경 내용 |
 |------|------|---------|
+| 2.2.0 | 2026-07-23 | Task 006-2(게임 상세 페이지 PDF 다운로드) 완료 처리 — `window.print()` + `@media print` 기반 구현, `tasks/006-2-pdf-download.md` 신규 작성 |
+| 2.1.0 | 2026-07-23 | Task 006(필터·검색·ISR 캐싱) 완료 처리 — `getAllGames()` `unstable_cache` 적용, `tasks/006-filter-search-isr.md` 신규 작성 |
 | 2.0.0 | 2026-06-30 | development-planner 형식으로 로드맵 재작성 (Task 번호 체계, Phase 1~4 구조, 현재 구현 상태 반영) |
 | 1.0.0 | 2026-06-25 | 초기 로드맵 작성 |

@@ -10,6 +10,8 @@ export interface Game {
   playTime?: number
   content: string
   thumbnail?: string
-  status: 'Draft' | 'Published'
+  // 실제 노션 데이터베이스는 PRD가 가정한 Select(Draft/Published)가 아니라
+  // Status 타입(시작 전/진행 중/완료)을 사용하므로 원본 상태명을 그대로 보존한다.
+  status: string
   createdAt: string
 }
