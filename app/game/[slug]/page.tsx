@@ -4,10 +4,12 @@ import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import { getAllGames } from '@/lib/notion'
+import { formatPrice } from '@/lib/utils'
 import { StarRating } from '@/components/common/star-rating'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { PrintButton } from '@/components/common/print-button'
+import { CopyLinkButton } from '@/components/common/copy-link-button'
 
 // ISR: 1시간마다 재검증
 export const revalidate = 3600
@@ -67,7 +69,10 @@ export default async function GameDetailPage({
           <ChevronLeft className="mr-1 size-4" />
           목록으로
         </Link>
-        <PrintButton />
+        <div className="flex items-center gap-2 no-print">
+          <CopyLinkButton />
+          <PrintButton />
+        </div>
       </div>
 
       {/* 게임 제목 */}
@@ -94,6 +99,10 @@ export default async function GameDetailPage({
         {game.playTime !== undefined && (
           <span>플레이시간: {game.playTime}시간</span>
         )}
+        {/* 다른 필드와 달리 값이 없어도 숨기지 않고 폴백 문구를 항상 노출한다 */}
+        <span>
+          예상 비용: {game.price !== undefined ? formatPrice(game.price) : '가격 정보 없음'}
+        </span>
       </div>
 
       {/* 썸네일 */}

@@ -58,6 +58,8 @@ function notionPageToGame(page: PageObjectResponse): Game {
   // 실제 노션 데이터베이스의 속성명이 'ReleaaseDate'(오타)로 되어 있다.
   const releaseDate = props['ReleaaseDate'] ? getDate(props['ReleaaseDate']) : undefined
   const playTime = props['PlayTime'] ? getNumber(props['PlayTime']) : undefined
+  // 실제 노션 데이터베이스에 Price 속성이 아직 없어 현재는 항상 undefined로 안전 반환된다.
+  const price = props['Price'] ? getNumber(props['Price']) : undefined
   const content = props['Content'] ? getRichText(props['Content']) : ''
   // Thumbnail도 PRD 가정(Files & media)과 달리 실제로는 rich_text(URL 문자열)로 구성되어 있다.
   const thumbnailText = props['Thumbnail'] ? getRichText(props['Thumbnail']) : ''
@@ -75,6 +77,7 @@ function notionPageToGame(page: PageObjectResponse): Game {
     tags,
     releaseDate,
     playTime,
+    price,
     content,
     thumbnail,
     status,

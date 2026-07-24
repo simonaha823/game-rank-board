@@ -8,6 +8,8 @@ export interface Game {
   tags: string[]
   releaseDate?: string
   playTime?: number
+  // 게임별 예상 비용(원). 실제 Notion 데이터베이스에 Price 속성이 아직 없어 항상 undefined일 수 있다.
+  price?: number
   content: string
   thumbnail?: string
   // 실제 노션 데이터베이스는 PRD가 가정한 Select(Draft/Published)가 아니라

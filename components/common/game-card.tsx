@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { StarRating } from '@/components/common/star-rating'
+import { formatPrice } from '@/lib/utils'
 import type { Game } from '@/types'
 
 interface GameCardProps {
@@ -41,6 +42,10 @@ export function GameCard({ game }: GameCardProps) {
           {game.category && (
             <Badge variant="secondary">{game.category}</Badge>
           )}
+          {/* 다른 필드와 달리 값이 없어도 숨기지 않고 폴백 문구를 항상 노출한다 */}
+          <span className="block text-xs text-muted-foreground">
+            {game.price !== undefined ? formatPrice(game.price) : '가격 정보 없음'}
+          </span>
         </CardContent>
       </Card>
     </Link>
